@@ -68,7 +68,6 @@ export function mountKimi() {
     if (mode === 'shelf' || mode === 'toc') $('#switchShelf [data-action=' + mode + ']').click()
     $('#pins').hidden = false
   }
-  inject('#account [data-action=account]', '<span class="k-plan">Pro</span>')
   inject('#thread [data-action=title]', '<span class="k-path"><span data-project="0">sample-dashboard</span> <b>/</b></span>', true)
   inject('#thread [data-action=title]', icon('more'))
   inject('#thread', `<button class="k-editor" data-action="library" title="资料空间">

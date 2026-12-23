@@ -43,8 +43,6 @@ html[data-skin=opencode]{
   & #tools .spacer{order:4}
   & #tools .access{order:3;gap:7px;color:#aaa}
   & #model{order:2;gap:7px;font-size:13px}
-  & .oc-symbol{display:block;width:11px;height:14px;background:#555;padding:3px}
-  & .oc-symbol:after{display:block;content:'';height:100%;background:#222}
   & #tools :is([data-action=mic],[data-action=progress]){display:none}
   & #tools #send{order:5;border-radius:6px;width:25px;height:25px;background:#777;color:#141414}
   & #send svg{display:none}

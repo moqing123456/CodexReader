@@ -36,8 +36,8 @@ export function makeLauncher(input,output){
   const group=Resource.IconGroupEntry.fromEntries(resources.entries)[0]
   Resource.IconGroupEntry.replaceIconsForResource(resources.entries,group.id,group.lang,icons)
   const version=Resource.VersionInfo.fromEntries(resources.entries)[0]
-  version.setFileVersion(1,1,1,0,1033)
-  version.setProductVersion(1,1,1,0,1033)
+  version.setFileVersion(1,1,2,0,1033)
+  version.setProductVersion(1,1,2,0,1033)
   version.setStringValues({lang:1033,codepage:1200},{
     ProductName:'CodexReader',FileDescription:'CodexReader',CompanyName:'CodexReader',
     InternalName:'CodexReader',OriginalFilename:'CodexReader.exe'

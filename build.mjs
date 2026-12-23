@@ -9,7 +9,8 @@ await build({ entryPoints: ['src/app.js'], bundle: true, charset: 'utf8', outdir
 copyFileSync('src/index.html','dist/index.html')
 writeFileSync('dist/icon.png',iconPNG(128))
 if (process.argv.includes('--pack')||process.argv.includes('--update')) {
-  const out = process.argv.includes('--staging')?'work/package/CodexReader':'release/CodexReader'
+  const {name,productName,version,main} = JSON.parse(readFileSync('package.json','utf8'))
+  const out = process.argv.includes('--staging')?join('work','package-'+version,'CodexReader'):'release/CodexReader'
   const app = join(out, 'resources/app')
   const runtime = dirname(electron)
   if(readFileSync(join(runtime, 'version'), 'utf8').trim() !== '44.5.1') throw Error('Electron runtime mismatch')
@@ -29,7 +30,7 @@ if (process.argv.includes('--pack')||process.argv.includes('--update')) {
     mkdirSync(join(app,dir),{recursive:true})
     for (const file of files) copyFileSync(join(dir,file),join(app,dir,file))
   }
-  const {name,productName,version,main} = JSON.parse(readFileSync('package.json','utf8'))
-  writeFileSync(join(app,'package.json'),JSON.stringify({name,productName,version,main}))
+  writeFileSync(join(app,'package.json'),JSON.stringify({name,productName,version,main,license:'SEE LICENSE IN LICENSE'}))
+  copyFileSync('LICENSE',join(app,'LICENSE'))
   console.log('Ready:', join(out,'CodexReader.exe'))
 }

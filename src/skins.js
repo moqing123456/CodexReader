@@ -24,6 +24,8 @@ export function initSkins(onChange,tools){
     $('#switchStyle span').textContent=name
     $('#brand button span').textContent=name
     cleanup=mount()
+    const input=$('#input')
+    input.setAttribute('aria-label',input.placeholder)
     document.title=name
     if(notify)onChange()
   }

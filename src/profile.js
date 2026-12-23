@@ -49,7 +49,7 @@ export function createProfile(packs,onChange){
   }
   function open(repaint){
     const introduction=el('div','profile-intro')
-    introduction.append(el('b','',config.name),el('span','demo-plan','GPT Pro 500'))
+    introduction.append(el('b','',config.name))
     const items=packs.map((pack,i)=>{
       const item=row(pack.name,()=>{dismiss();shuffle(i);repaint()},config.pack===i?'✓':'',config.pack===i?'selected':'')
       item.dataset.pack=i
