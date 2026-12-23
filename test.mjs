@@ -21,8 +21,7 @@ try {
   const content=()=>loc('.cr-response').innerText()
   const checkWork=async()=>{
     await loc('.cr-work-source').waitFor()
-    await page.waitForTimeout(250)
-    assert(await loc('#reader').isHidden())
+    await loc('#reader').waitFor({state:'hidden', timeout:1500})
     assert.equal(await loc('#input').inputValue(),'')
     assert.equal(await loc('#modal').isVisible(),false)
     assert.equal(await loc('#panel').isVisible(),false)
