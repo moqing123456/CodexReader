@@ -1,0 +1,210 @@
+html[data-skin="zcode"] {
+  --side: 263px;
+  --z-frame: #404040;
+  --z-access: #ff8800;
+  --z-muted: #878787;
+  --z-edge: #1a1a1a;
+  &:not(.light) {
+    --fg: #f1f1f1;
+    --bg: #161616;
+    --nav: #efefef;
+    --chrome: #2b2b2b;
+    --muted: #929292;
+    --border: #424242;
+    --composer: #2b2b2b;
+    --line: #353535;
+    --hover: #353535;
+    --active: #414141;
+    --soft: #303030;
+    --ghost: #616161;
+  }
+  &.light {
+    --z-edge: #ddd;
+    --z-frame: #ccc;
+    --z-muted: #747474;
+    --z-access: #b65b00;
+  }
+  background: var(--z-edge);
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  & body {
+    height: calc(100vh - 2px);
+    margin: 2px 6px 0;
+    padding: 6px;
+    background: var(--chrome);
+    border: 1px solid var(--z-frame);
+    border-radius: 8px;
+  }
+  & main { border: none; border-radius: 6px }
+  & #bar {
+    position: absolute; z-index: 24; inset: 9px 19px auto 19px;
+    height: 48px; pointer-events: none;
+    gap: 0; color: var(--fg);
+  }
+  & #bar, & #bar > .spacer { -webkit-app-region: initial; app-region: initial }
+  & #bar > button {
+    height: 28px; width: 32px; pointer-events: auto; app-region: no-drag;
+    padding: 0; margin: 0; flex: none; border-radius: 5px;
+  }
+  & #bar .ic { width: 16px; height: 16px }
+  & #bar .win { width: 30px }
+  & #bar .win svg { width: 16px; height: 16px; stroke-width: 1.55 }
+  & #bar #switchStyle {
+    order: -1; width: 112px; height: 32px; padding: 0 7px; gap: 7px;
+    background: var(--soft); border: 1px solid var(--border); border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+  }
+  & #bar #switchStyle:hover { background: var(--active) }
+  & #bar #switchStyle i[data-icon="grid"] { display: none }
+  & #bar #switchStyle i[data-icon="down"] { display: block; color: var(--muted) }
+  & #bar #switchStyle .z-logo {
+    display: block; order: -1; flex: none; width: 20px; height: 20px;
+    border-radius: 4px; background: #000;
+    box-shadow: 0 1px 4px #0004; border: 1px solid #404040;
+  }
+  & #bar #switchStyle:hover .z-logo { border-color: #bcbcbc }
+  & #bar > [data-action="sidebar"], & #menubar, & #brand { display: none }
+  & #side { padding-top: 52px }
+  & #scrollSide {
+    padding: 0 7px 0 3px; scrollbar-gutter: stable; scrollbar-color: var(--border) transparent;
+  }
+  & #scrollSide nav {
+    display: grid; gap: 4px; padding: 1px 0 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  & #scrollSide nav > :not([data-action="new"], [data-action="auto"], [data-action="plugins"]) { display: none }
+  & #scrollSide button { height: 32px; padding: 0 10px; border-radius: 8px; gap: 8px; font-size: 14px }
+  & #scrollSide button .ic { width: 16px; height: 16px; stroke-width: 1.5 }
+  & #scrollSide nav small { margin-left: auto; font-size: 11px; color: var(--ghost) }
+  & #autoIcon:not(.enabled) { display: none }
+  & #scrollSide nav [data-action="plugins"]:not(:hover) { background: var(--soft) }
+  & #scrollSide .shelf-head { display: flex; align-items: center; height: 36px; margin: 5px 0 0; gap: 1px }
+  & #scrollSide .shelf-head .label { margin: 0 auto 0 0; padding-right: 0; color: var(--muted) }
+  & #scrollSide .label .ic { display: none }
+  & #scrollSide #switchShelf { display: flex; gap: 1px; margin: 0 }
+  & #scrollSide #switchShelf button, & #scrollSide .shelf-head .z-filter {
+    width: 24px; height: 24px; padding: 0; justify-content: center;
+    border-radius: 6px; color: var(--muted);
+  }
+  & #scrollSide #switchShelf button.selected, & #scrollSide #switchShelf button:hover { color: var(--fg); background: var(--active) }
+  & #scrollSide #switchShelf .ic, & #scrollSide .shelf-head .z-filter .ic { height: 14px; width: 14px }
+  & #scrollSide #pins .pin { height: 33px; padding: 0 7px 0 33px; margin-bottom: 1px; gap: 6px; width: calc(100% - 8px) }
+  & #pins .pin:not([data-id]):not(:hover)::after {
+    content: "42天"; margin-left: auto; color: var(--muted); font-size: 13px;
+  }
+  & #pins .pin:not([data-id]):not(:hover):nth-child(3n)::after { content: "61天" }
+  & #pins .pin:not([data-id]):not(:hover):nth-child(3n + 1)::after { content: "15天" }
+  & #pins .pin.active:not([data-id])::after { display: none }
+  & #scrollSide #leftChapters .results button { height: 32px; padding-left: 15px }
+  & #scrollSide:has(#shelf[data-mode=toc]) nav { display: none }
+  & #scrollSide [data-action="projectToggle"] { margin-top: 2px; margin-left: 23px; color: var(--ghost) }
+  & #scrollSide #projects button { color: var(--muted); height: 32px }
+  & #projects .badge { display: none }
+  & #account { height: 50px; padding: 0 19px 0 4px; gap: 10px; color: var(--fg) }
+  & #account button:first-child { font-weight: 650; height: 38px; gap: 8px }
+  & #account .avatar {
+    width: 32px; height: 32px; font-size: 0;
+    background: radial-gradient(circle at 50% 41%, white 6px, transparent 7px),
+      radial-gradient(circle at 50% 88%, white 9px, transparent 10px), #c7c7c7;
+  }
+  & #account .ic { width: 16px; height: 16px; color: currentColor }
+  & #account [data-action="progress"] { color: var(--z-access) }
+  & #thread {
+    height: 48px; padding: 0 102px 0 10px; gap: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
+  }
+  & body.collapsed #thread { padding-left: 192px }
+  & #thread > .spacer { min-width: 36px }
+  & #thread #title { min-width: 0 }
+  & #thread button { width: 30px; height: 28px; margin: 0; padding: 0 }
+  & #thread button .ic { width: 16px; height: 16px; stroke-width: 1.5 }
+  & #thread [data-action="title"] {
+    padding: 0 4px; width: auto; flex: 0 1 auto; min-width: 0; max-width: none; overflow: hidden;
+    gap: 12px; font-weight: 650; font-size: 14px;
+  }
+  & #thread [data-action="title"] > svg:first-child { color: var(--z-muted) }
+  & #thread [data-action="title"] .ic-more { stroke-width: 3.6 }
+  & #thread [data-action="title"] i, & #thread [data-action="panel"] { display: none }
+  & #thread .z-folder {
+    width: 50px; gap: 9px; background: var(--chrome);
+    border: 1px solid var(--border); border-radius: 8px; margin-right: 10px;
+  }
+  & #thread .z-folder .ic-down { color: var(--ghost); width: 12px !important }
+  & #reader .cr-page, & #stage .cr-work-thread { width: calc(100% - 32px); padding: 18px 0 10px }
+  & #reader .cr-page, & #reader .cr-response { gap: 15px }
+  & #reader .cr-question { display: none }
+  & #reader .z-steps { display: grid; gap: 14px; min-width: 0; color: var(--z-muted); user-select: none }
+  & #reader .z-steps div {
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    font-size: 14px; line-height: 23px; overflow: hidden;
+  }
+  & #reader .z-steps code { font: 600 13px/1.5 Consolas, monospace }
+  & #reader .cr-commands, & #reader .cr-thinking { color: var(--z-muted) }
+  & #reader .cr-commands summary { font-size: 0; gap: 0; height: 23px }
+  & #reader .cr-commands summary svg { display: none }
+  & #reader .cr-commands summary::before {
+    content: ""; width: 16px; height: 16px; margin-right: 8px; background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='m7 7 3 3-3 3m5 0h4'/%3E%3C/svg%3E") center/contain;
+  }
+  & #reader .cr-commands summary::after { content: "已执行 2 命令"; font-size: 14px }
+  & #reader .cr-commands:has(code:nth-child(3)) summary::after { content: "已执行 3 命令" }
+  & #reader .cr-commands:has(code:nth-child(4)) summary::after { content: "已执行 4 命令" }
+  & #reader .cr-continue { border-radius: 50%; width: 28px; height: 28px; background: var(--chrome); color: var(--fg); border-color: var(--border) }
+  & #reader .cr-continue i { display: none }
+  & #reader .cr-continue::before { content: "↓"; font: 18px/1 "Segoe UI",sans-serif }
+  & #scrollProgress::-webkit-slider-thumb { width: 6px; background: var(--soft); height: max(var(--thumb), 22%) }
+  & #composer {
+    position: relative; width: calc(100% - 32px); margin: 0 auto 16px;
+    padding: 10px 12px 12px; border-radius: 19px; gap: 16px;
+  }
+  & #input { padding: 2px 0 0; line-height: 21px }
+  & #composer .z-changes {
+    position: absolute; left: 50%; top: -49px; transform: translateX(-50%);
+    background: var(--chrome); border: 1px solid var(--border);
+    border-radius: 16px; height: 32px; padding: 0 9px; gap: 4px;
+  }
+  & #composer .z-changes span:first-of-type { color: #21b651 }
+  & #composer .z-changes span:last-child { color: #ff443d }
+  & #center:has(#reader:not([hidden])):not(:has(.cr-work-active)) #composer { margin-top: 50px }
+  & #center:has(#reader[hidden], .cr-work-active) .z-changes { display: none }
+  & #tools { gap: 6px }
+  & #tools .access { gap: 4px; font-size: 14px; color: var(--z-access) }
+  & #tools .ic-plus { width: 15px; stroke-width: 1.7 }
+  & #tools #model { font-size: 14px; gap: 5px }
+  & #tools #model .ic-down { color: var(--muted) }
+  & #tools #send { width: 27px; height: 27px; font-size: 17px; background: #999; color: var(--chrome) }
+  & #tools #send .ic-stop { display: none }
+  & #tools #send:has(.ic-stop)::after { content: "↑"; font: 18px/1 "Segoe UI",sans-serif }
+  & #ring { width: 14px; height: 14px; border-color: var(--border); border-top-color: var(--ghost) }
+  @container (height < 505px) {
+    & #reader .z-steps > div:nth-child(2), & #reader .z-steps > div:nth-child(4) { display: none }
+    & #reader .cr-page, & #reader .cr-response, & #reader .z-steps { gap: 10px }
+  }
+  @container (height < 440px) {
+    & #reader .z-steps > div:not(:first-child) { display: none }
+  }
+  @container (height < 320px) {
+    & #reader .z-steps { display: none }
+    & #reader .cr-page { padding: 6px 0 }
+    & #reader .cr-page, & #reader .cr-response { gap: 6px }
+  }
+  @container (width < 460px) {
+    & #tools .access { display: none }
+    & #tools #model { font-size: 12px }
+    & #tools { gap: 2px }
+  }
+  @media (max-width: 950px) {
+    & #thread .z-folder, & #thread [data-action="share"] { display: none }
+    & #account { gap: 4px; padding-right: 6px }
+  }
+  @media (max-width: 780px) {
+    --side: 217px;
+    & #scrollSide .shelf-head .z-filter { display: none }
+    & #thread [data-action="title"] { gap: 4px }
+    & #thread [data-action="title"] > svg:first-child { display: none }
+  }
+  @media (max-height: 680px) {
+    & #center:has(#reader:not([hidden])):not(:has(.cr-work-active)) #composer { margin-top: 0 }
+    & #composer .z-changes { display: none }
+    & #composer { padding: 7px 10px; gap: 6px; margin-bottom: 10px }
+  }
+}

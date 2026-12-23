@@ -1,0 +1,47 @@
+.typo-fonts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.typo-fonts button, .typo-range button {
+  height: 36px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+}
+.typo-fonts button[aria-pressed=true] {
+  border-color: var(--fg);
+  background: var(--soft);
+}
+.typo-range {
+  display: grid;
+  grid-template-columns: 40px 28px minmax(0, 1fr) 28px 60px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+.typo-range output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+.typo-range button { height: 28px; font-size: 17px; }
+.typo-range input { margin: 0; cursor: pointer; }
+.typo-range input:focus-visible { outline: 1px solid var(--muted); outline-offset: 4px; }
+.typo-preview {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: var(--font-size, 14px);
+  font-family: var(--reader-font, inherit);
+  line-height: var(--reader-leading, 1.643);
+  height: 112px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.typo .actions { justify-content: space-between; }
+.typo .actions button:first-child { color: var(--muted); }
+.typo .actions button.primary:hover { color: var(--bg); background: var(--fg); }

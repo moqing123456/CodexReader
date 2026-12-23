@@ -1,0 +1,129 @@
+.cr-host {
+  overflow: auto;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  overscroll-behavior: contain;
+}
+
+.cr-host.cr-measuring {
+  overflow: hidden;
+}
+
+.cr-page {
+  box-sizing: border-box;
+  width: min(736px, 100% - 48px);
+  margin: 0 auto;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 16px 0 14px;
+  gap: 18px;
+  color: var(--fg);
+  font-size: var(--font-size, 14px);
+  font-weight: 500;
+  line-height: 1.643;
+  user-select: text;
+  overflow-wrap: anywhere;
+  -webkit-app-region: no-drag;
+}
+
+.cr-question {
+  max-width: 85%;
+  align-self: flex-end;
+  border-radius: 18px;
+  background: var(--soft);
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cr-response {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cr-response p,
+.cr-response h3 {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-family: var(--reader-font, inherit);
+  line-height: var(--reader-leading, 1.643);
+}
+
+.cr-response h3 {
+  font-size: 1.12em;
+  font-weight: 600;
+}
+
+.cr-commands,
+.cr-thinking {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 23px;
+  user-select: none;
+}
+
+.cr-commands summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cr-commands summary::-webkit-details-marker { display: none; }
+.cr-commands summary:hover { color: var(--fg); }
+.cr-commands svg { flex: none; }
+.cr-commands svg:last-child { transition: transform 140ms ease; }
+.cr-commands[open] svg:last-child { transform: rotate(90deg); }
+
+.cr-commands > div {
+  margin: 8px 0 3px 4px;
+  padding: 0 12px;
+  border-left: 1px solid var(--line);
+  display: grid;
+  gap: 5px;
+  user-select: text;
+}
+
+.cr-commands code {
+  font: 12px/1.65 Consolas, monospace;
+}
+
+.cr-thinking span {
+  display: inline-block;
+  background-image: linear-gradient(105deg, var(--muted) 30%, var(--fg) 49%, var(--muted) 68%);
+  background-size: 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: cr-thinking 2.1s linear infinite;
+}
+
+@keyframes cr-thinking {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@container (height < 460px) {
+  .cr-page { gap: 12px; padding: 10px 0; }
+  .cr-response { gap: 0.5em; }
+}
+
+@container (height < 280px) {
+  .cr-question { display: none; }
+}
+
+@container (width < 520px) {
+  .cr-page { width: calc(100% - 32px); }
+  .cr-question { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .cr-thinking span { animation: none; color: var(--muted); }
+  .cr-commands svg { transition: none; }
+}

@@ -1,0 +1,19 @@
+#bar #switchStyle{width:auto;height:25px;padding:0 9px;font-size:13px;gap:6px}
+#thread button:first-child{max-width:calc(100% - 140px)}
+.shelf-head{display:flex;align-items:center;margin:15px 0 4px}
+#scrollSide .shelf-head .label{margin:0}
+#switchShelf{display:flex;margin-left:auto;gap:2px}
+#scrollSide #switchShelf button{color:var(--muted);width:26px;height:26px;padding:0;justify-content:center;border-radius:7px}
+#scrollSide #switchShelf button.selected,#scrollSide #switchShelf button:hover{color:var(--fg);background:var(--soft)}
+#leftChapters .results{max-height:40vh;position:relative}
+#scrollSide #leftChapters button{font-size:13px;gap:4px;padding-inline:6px;height:32px}
+#leftChapters .chapter-nav{display:flex;margin:5px 0;justify-content:space-between}
+#scrollSide #leftChapters .chapter-nav button{justify-content:center;color:var(--muted);height:26px}
+#leftChapters .row.selected{color:var(--fg)}
+#leftChapters .row small{font-size:11px}
+#scrollSide:has(#shelf[data-mode=toc]) nav{display:none}
+#scrollSide:has(#shelf[data-mode=toc]) .shelf-head{margin-top:0}
+#shelf[data-mode=toc] .results{max-height:calc(100vh - 300px)}
+#shelf:not([data-mode=all])+section{display:none}
+body.covered [data-action=typography]{display:none}
+@media(max-width:800px){#bar #switchStyle{padding:0 6px}#menubar button{padding:0 7px}}

@@ -1,0 +1,13 @@
+node_modules/
+work/
+dist/
+release/
+.env*
+*.log
+*.zip
+.idea/
+.vscode/
+.codex/
+*.local
+Thumbs.db
+.DS_Store

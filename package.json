@@ -1,0 +1,27 @@
+{
+  "name": "codexreader",
+  "productName": "CodexReader",
+  "version": "1.1.1",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && electron .",
+    "pack": "node build.mjs --pack",
+    "update:app": "node build.mjs --update",
+    "test": "npm run build && node test-books.mjs && node test-sources.mjs && node test-typography.mjs && node test.mjs && node test-session.mjs && node test-skins.mjs && node test-window.mjs && node test-profile.mjs",
+    "test:online": "npm run build && node test-online.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2",
+    "pngjs": "7.0.0",
+    "resedit": "2.0.3"
+  }
+}

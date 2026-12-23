@@ -1,0 +1,40 @@
+const symbols = {
+  globe:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z',
+  text:'M2 19 8 4l6 15M5 13h6M16 10q6-3 6 2v7m0-5q-7-1-7 3t7 0',
+  terminal:'M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM6 8l3 3-3 3m6 0h5',
+  chat:'M7 21 2 22l1.5-5A10 10 0 1 1 7 21ZM12 7v10m-5-5h10',
+  calendar:'M4 19V6q0-2 2-2h13q2 0 2 2v4M4 9h10M8 2v5m8-5v5M4 18q0 3 3 3h3M23 16a6 6 0 1 1-12 0 6 6 0 1 1 12 0M17 13v3l2 2',
+  question:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9q0-3 3-3t3 3q0 2-3 3v1m0 3v1',
+  brain:'M12 4Q7 0 6 6 1 7 4 12q-4 5 1 6 2 6 7 2 5 4 7-2 5-1 1-6 3-5-2-6-1-6-6-2Zm0 0v16M6 6l1 3m11-3-1 3M9 12q0 3-3 3m9-3q0 3 3 3',
+  magic:'m3 18 15-15 3 3L6 21ZM13 8l3 3M6 2v6M3 5h6m9 10v6m-3-3h6',
+  plug:'M8 2v6m8-6v6M5 8h14v5q0 4-7 4t-7-4ZM12 17v5',
+  arrowDown:'M4 12l8 8 8-8M12 4v16',
+  sidebar:'M8 4v16 M6 4h12q4 0 4 4v8q0 4-4 4H6q-4 0-4-4V8q0-4 4-4Z',
+  rightbar:'M17 8v8 M6 4h12q4 0 4 4v8q0 4-4 4H6q-4 0-4-4V8q0-4 4-4Z',
+  left:'m15 5-7 7 7 7', right:'m9 5 7 7-7 7', down:'m5 9 7 7 7-7',
+  min:'M5 12h14',max:'M5 5h14v14H5Z',restore:'M5 8h9q2 0 2 2v8q0 2-2 2H5q-2 0-2-2v-8q0-2 2-2ZM7 5h10q3 0 3 3v8',
+  close:'M5 5l14 14M19 5 5 19',filter:'M2 5h20M6 12h12M9 19h6',
+  search:'M20.8 21l-5.1-5.1M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0',
+  compose:'M11 3H7Q3 3 3 7v10q0 4 4 4h10q4 0 4-4v-4M8.5 15.5l1-4L18 3a2.3 2.3 0 0 1 3 3l-8.5 8.5Z',
+  dot:'M5 6Q6 2 10 3Q13 0 16 4Q21 4 21 9Q25 12 21 16Q21 20 16 20Q13 24 9 21Q4 22 4 17Q0 14 3 10Q2 7 5 6ZM7 11q1-2 3-1m4 0q2-2 3-1',
+  pause:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M10 9v6m4-6v6',
+  play:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M10 8l6 4-6 4Z',
+  files:'M7 6l6-1q2 0 3 1l3 3 1 9q0 3-3 3l-10 1q-3 0-3-3L3 9q0-3 4-3ZM9 4q0-3 3-2l7 1q3 0 3 3l-1 8M14 6v3q0 1 1 1h4',
+  branch:'M9 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm0 14a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM6.5 8v8M21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM19 12V9q0-4-4-4h-3m3-3-3 3 3 3',
+  puzzle:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM12 7l4 4a3 3 0 1 1-4 4l-1-1-1 1a3 3 0 0 1-4-4l1-1m2-2 2 2q2 2 0 4m6 0h3',
+  grid:'M10 6.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM21 6.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM10 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM21 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z',
+  folder:'M2 7q0-4 3-4h4l3 3h7q3 0 3 3v9q0 3-3 3H5q-3 0-3-3ZM3 11h18',
+  folderOpen:'M3 19 2 7q0-4 3-4h4l3 3h7q3 0 3 3M3 19l3-8h16l-3 9H4Z',
+  upload:'M12 14V3m-5 5 5-5 5 5M3 13v4q0 4 4 4h10q4 0 4-4v-4',
+  list:'M9 6.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM9 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM13 6.5h9M13 17.5h9',
+  plus:'M12 4v16M4 12h16', bolt:'M13 2 4 14h7l-1 8 10-13h-8Z',
+  mic:'M8.5 6a3.5 3.5 0 0 1 7 0v6a3.5 3.5 0 0 1-7 0ZM4 12a8 8 0 0 0 16 0M12 20v3',
+  stop:'M7 5h10q2 0 2 2v10q0 2-2 2H7q-2 0-2-2V7q0-2 2-2Z',send:'M12 20V4M5 11l7-7 7 7',
+  settings:'M8 3q2-4 6-1 5-1 6 4 4 2 2 6 2 5-3 6-1 5-6 4-4 3-7-2-5 0-4-5-3-3 0-7-1-5 6-5ZM9 10l1 4q1 4 3 0l2-1q2-3-2-3-5-3-4 0Z',
+  usage:'M12 2a10 10 0 1 1-10 10M12 8l4 4-4 4-4-4Z',
+  more:'M5 12h.1m6.9 0h.1m6.9 0h.1'
+}
+export function icon(name) {
+  const filled = ['bolt','stop','settings'].includes(name)
+  return `<svg class="ic ic-${name}" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="${filled?'currentColor':'none'}" fill-rule="evenodd" stroke="currentColor" stroke-width="${name==='more'?3.8:filled?1:1.65}" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[name]}"/></svg>`
+}

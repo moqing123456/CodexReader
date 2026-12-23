@@ -1,0 +1,20 @@
+.profile-intro{display:flex;align-items:center;gap:10px;margin:18px 8px}
+.profile-intro b{font-size:17px}
+.demo-plan{display:inline-flex;font:600 10.5px/1.6 "Segoe UI",sans-serif;color:#c5bcff;border-radius:6px;padding:1px 6px;border:1px solid #b79aff4a;white-space:nowrap;background:linear-gradient(125deg,#706bd420,#9c66de19)}
+.light .demo-plan{color:#5848ad}
+.profile-options button.row{height:60px;margin:4px 0;padding-inline:14px;border-radius:12px}
+.profile-options .rowText small{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+#account button[data-action=account]{flex:0 1 auto;overflow:hidden}
+#account button:not([data-action=account]){flex-shrink:0}
+#account .avatar{flex-shrink:0}
+#account .k-plan{display:none}
+#side{container-type:inline-size;container-name:sidebar}
+@container sidebar (max-width:300px){
+  #side #account button[data-action=account]{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 7px;height:40px;
+    grid-template-rows:18px 16px;text-align:left;align-content:center
+  }
+  #account .avatar{grid-row:span 2}
+  #account .demo-plan{justify-self:start;padding:0 4px;line-height:14px;font-size:10px}
+  #account #username{font-size:13px}
+}

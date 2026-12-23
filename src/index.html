@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Codex</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header id="bar">
+  <button data-icon="sidebar" data-action="sidebar" title="切换侧边栏 (Ctrl+B)"></button>
+  <button data-icon="left" data-action="prev" title="后退"></button>
+  <button data-icon="right" data-action="next" title="前进"></button>
+  <div id="menubar">
+    <button data-action="file">文件</button><button data-action="edit">编辑</button><button data-action="view">视图</button><button data-action="help">帮助</button>
+  </div>
+  <button id="switchStyle" data-action="style" title="切换皮肤 (Ctrl+1 至 Ctrl+5)" aria-label="切换皮肤"><i data-icon="grid"></i><span>Codex</span><i data-icon="down"></i></button>
+  <div class="spacer"></div>
+  <button class="win" data-icon="min" data-action="minimize" title="最小化"></button>
+  <button class="win" id="maximize" data-icon="max" data-action="maximize" title="最大化"></button>
+  <button class="win" data-icon="close" data-action="close" title="关闭"></button>
+</header>
+<div id="layout">
+  <aside id="side">
+    <div id="brand"><button data-action="style"><span>Codex</span><i data-icon="down"></i></button>
+      <div class="spacer"></div><button data-icon="filter" data-action="sort" title="筛选"></button><button data-icon="search" data-action="search" title="搜索 (Ctrl+K)"></button>
+    </div>
+    <div id="scrollSide">
+      <nav>
+        <button data-action="new"><i data-icon="compose"></i>新聊天</button>
+        <button data-action="auto"><i data-icon="dot"></i>dot<span class="spacer"></span><i id="autoIcon" data-icon="pause"></i></button>
+        <button data-action="library"><i data-icon="files"></i>资料空间</button>
+        <button data-action="work"><i data-icon="branch"></i>代码审查</button>
+        <button data-action="plugins"><i data-icon="puzzle"></i>插件</button>
+        <button data-action="more"><i data-icon="grid"></i>更多</button>
+      </nav>
+      <section id="shelf">
+        <div class="shelf-head">
+          <button class="label" data-action="pinToggle">置顶<i data-icon="down"></i></button>
+          <div id="switchShelf">
+            <button data-action="shelf" title="仅显示书架" data-icon="files"></button>
+            <button data-action="toc" title="左侧章节目录" data-icon="list"></button>
+            <button data-action="online" title="在线书源" data-icon="globe"></button>
+          </div>
+        </div>
+        <div id="pins"></div>
+        <div id="leftChapters" hidden></div>
+      </section>
+      <section>
+        <button class="label" data-action="projectToggle">项目<i data-icon="down"></i></button>
+        <div id="projects">
+          <button data-action="library"><i data-icon="folder"></i><span class="rowText" data-project="0"></span><span class="spacer"></span><span class="badge">等待输入</span></button>
+          <button data-action="task" data-value="1"><i data-icon="folder"></i><span class="rowText" data-project="1"></span></button>
+          <button data-action="task" data-value="5"><i data-icon="folderOpen"></i><span class="rowText" data-project="2"></span></button>
+        </div>
+      </section>
+    </div>
+    <div id="account">
+      <button data-action="account"><span class="avatar"></span><span id="username"></span><span class="demo-plan" title="仅为本地界面演示">GPT Pro 500</span></button>
+      <div class="spacer"></div><button data-action="progress" title="使用情况" data-icon="usage"></button>
+      <button data-icon="settings" data-action="settings" title="设置"></button>
+    </div>
+    <div id="split"></div>
+  </aside>
+  <main>
+    <header id="thread">
+      <button data-action="title"><span id="title">CodexReader</span><i data-icon="down"></i></button>
+      <div class="spacer"></div>
+      <button data-icon="text" data-action="typography" title="阅读排版 (Ctrl+D)"></button>
+      <button data-icon="upload" data-action="share" title="分享"></button>
+      <button data-icon="list" data-action="chapters" title="任务列表"></button>
+      <button data-icon="rightbar" data-action="panel" title="切换侧面板"></button>
+    </header>
+    <div id="workspace">
+      <div id="center">
+        <div id="stage"><div id="reader"></div>
+          <input type="range" id="scrollProgress" aria-label="当前位置" value="0" min="0" max="1" hidden>
+          <div id="empty" hidden>
+          <h1>我们应该在 CodexReader 中做些什么？</h1>
+          <button data-action="import">打开本地文件</button>
+        </div></div>
+        <div id="composer">
+          <textarea id="input" rows="1" placeholder="和 Codex 一起工作" aria-label="和 Codex 一起工作"></textarea>
+          <div id="tools">
+            <button data-action="plus" data-icon="plus" title="添加"></button>
+            <button data-action="access" class="access">完全访问</button>
+            <div class="spacer"></div>
+            <button data-action="progress" title="上下文窗口"><span id="ring"></span></button>
+            <button data-action="model" id="model" aria-label="选择模型"></button>
+            <button data-action="mic" data-icon="mic" title="语音"></button>
+            <button data-action="send" data-icon="stop" id="send" title="停止"></button>
+          </div>
+        </div>
+      </div>
+      <div id="panel" hidden></div>
+    </div>
+  </main>
+</div>
+<div id="menu" popover="manual"></div>
+<div id="shade" hidden></div>
+<dialog id="modal" aria-modal="true"></dialog>
+<div id="toast" hidden role="status"></div>
+<input type="file" multiple accept=".txt,.epub" id="files" hidden>
+</body>
+</html>

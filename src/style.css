@@ -1,0 +1,150 @@
+* {box-sizing:border-box}
+:root{
+  color-scheme:dark; --fg:#f4f4f4; --bg:#181818; --chrome:#1d1d1d; --nav:#cdcdcd; --muted:#aaa;
+  --line:#303030; --soft:#303030; --hover:#292929; --active:#2e2e2e; --composer:#363636; --border:#414141;
+  --panel:#252525; --ghost:#777; --font-size:14px; --side:325px;
+  font:500 14px/1.5 Arial,"Noto Sans SC Medium","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color:var(--fg); background:var(--chrome); user-select:none;
+}
+:root.light{
+  color-scheme:light;--fg:#171717;--bg:#fff;--chrome:#f7f7f7;--nav:#383838;--muted:#777;--line:#e7e7e7;
+  --soft:#f2f2f2;--hover:#ededed;--active:#e7e7e7;--composer:#fff;--border:#ddd;--panel:#fff;--ghost:#8c8c8c;
+}
+body{margin:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit;border:0;outline:none;background:none;padding:0}
+button{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;white-space:nowrap;min-width:0;border-radius:7px;app-region:no-drag}
+button:hover{background:var(--hover);color:var(--fg)}
+button:disabled{opacity:.45;cursor:default;background:none}
+button:focus-visible{outline:1px solid #808080;outline-offset:-2px}
+button>*{pointer-events:none}
+i[data-icon],svg.ic{display:block;flex:none}
+.spacer{flex:1}
+#bar,#thread,#tools,#account,#brand{display:flex;align-items:center;flex:none}
+#bar{height:33px;color:var(--muted);gap:6px;position:relative;z-index:24}
+/* Only empty flex space can start a native move. Never cover controls on a second layer. */
+#bar>.spacer,#thread>.spacer{align-self:stretch;-webkit-app-region:drag;app-region:drag}
+#bar>.spacer,#thread>.spacer{margin-inline:5px}
+#bar button,#thread button,#bar button *,#thread button *{-webkit-app-region:no-drag;app-region:no-drag}
+#bar .win,#switchStyle{pointer-events:auto;flex-shrink:0}
+#bar .win:hover{background:#7774}
+#bar>button{height:27px;width:28px}
+#bar>button:first-child{margin-left:-4px;margin-right:0}
+#bar .ic{width:14px;height:14px}
+#bar .win{height:33px;width:46px;margin-left:-6px;border-radius:0;color:var(--fg)}
+#bar>.spacer+.win{margin-left:0!important}
+#bar .win:hover{background:var(--composer)}
+#bar .win:last-child:hover{background:#c42b1c;color:#fff}
+#bar .win svg{width:15px;height:15px;stroke-width:1.9}
+#menubar{display:flex;gap:1px}
+#menubar button{height:27px;padding:0 11px;font-weight:500}
+#layout{flex:1;min-height:0;display:flex}
+#side{width:min(var(--side),41vw);position:relative;display:flex;flex-direction:column;flex:none;color:var(--nav)}
+body.collapsed #side{display:none}
+#brand{height:48px;padding:0 17px 0 0;gap:6px}
+#brand button,#account button{width:28px;height:28px}
+#brand button:first-child{width:auto;font:700 19px/1 "Segoe UI",sans-serif;padding:0 6px;letter-spacing:-.2px}
+#brand button .ic{color:var(--muted);width:15px;height:15px}
+.ic-down{width:12px!important;height:12px!important}
+#scrollSide{overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;padding:6px 8px 8px 0;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#555 transparent;mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 16px),transparent)}
+#scrollSide:hover{scrollbar-color:#aaa #101010}
+#scrollSide button{height:31px;padding:0 12px 0 6px;width:100%;gap:9px;justify-content:flex-start;text-align:left;border-radius:10px;font-weight:500}
+#scrollSide .ic{width:15px;height:15px}
+#scrollSide button.active{background:var(--active);color:var(--fg)}
+#scrollSide button.label{margin:15px 0 4px;font-weight:500;color:var(--muted);width:auto;gap:4px}
+#scrollSide .label .ic{opacity:0}
+#scrollSide .label:hover .ic{opacity:1}
+#autoIcon{color:var(--muted)}
+#autoIcon.enabled{color:#54acf8}
+#pins .pin{position:relative}
+#pins .pin span:first-child,#title,#username,.rowText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pins .pin .spin{margin-left:auto;width:11px;height:11px;flex:none;border:1.5px solid #bbb;border-right-color:#555;border-radius:50%;animation:spin .98s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pin .ic-more{display:none;margin-left:auto}
+.pin:hover .ic-more{display:block}
+.pin:hover .spin{display:none}
+#projects .badge{font-size:12px;color:#279bff;border-radius:14px;padding:2px 9px;background:#278cff24;margin-right:12px}
+#account{color:var(--muted);height:42px;padding:0 11px 0 0;gap:12px}
+#account button:first-child{width:auto;gap:6px;padding:0 6px}
+.avatar{background:#9a58b3;border-radius:50%;color:white;font-size:7px;height:18px;width:18px;display:grid;place-items:center;flex:none}
+#account .ic{width:26px;height:26px;color:#808080}
+#account .ic-usage{color:#bcbcbc;stroke-width:1.8;background:transparent;border-radius:50%;box-shadow:inset 0 0 0 2px #444}
+#split{width:5px;cursor:col-resize;position:absolute;right:-2px;top:0;bottom:0;z-index:3}
+#split:hover{background:#8883}
+main{background:var(--bg);border:1px solid var(--line);border-right:none;border-bottom:none;border-radius:14px 0 0 8px;flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+#thread{height:47px;gap:5px;padding:0 11px 0 14px}
+#thread button{height:30px;width:29px;flex:none}
+#thread button:first-child{max-width:calc(100% - 110px);width:auto;font-weight:550;padding:0 7px}
+#thread .ic{width:15px;height:15px}
+#thread button .ic-down{width:10px!important}
+#workspace,#center,#stage{display:flex;min-width:0;min-height:0;flex:1}
+#center{flex-direction:column}
+#stage{overflow:hidden;position:relative}
+#reader{flex:1;min-width:0}
+#empty{margin:auto;display:grid;gap:20px;justify-items:center}
+#empty h1{font-size:22px;text-align:center;font-weight:600;margin:10px}
+#empty button,.primary{background:var(--fg);color:var(--bg);padding:7px 16px;border-radius:20px}
+#composer{width:min(736px,100% - 48px);margin:0 auto 14px;background:var(--composer);border:1px solid var(--border);border-radius:22px;flex:none;padding:11px 8px 7px;display:flex;flex-direction:column;gap:15px;box-shadow:0 2px 10px #0000000a}
+#input{resize:none;display:block;width:100%;padding:3px 3px 0;line-height:21px;height:36px;min-height:36px;max-height:120px;scrollbar-width:thin;user-select:text}
+#input::placeholder{color:var(--ghost)}
+#tools{gap:6px}
+#tools button{height:28px;min-width:26px;border-radius:15px;padding:0 3px}
+#tools .access{font-size:13px;color:#ff6400}
+#tools .ic-plus{width:18px;height:18px;stroke-width:2}
+#tools .ic-mic{width:15px}
+#tools .ic-bolt{width:13px;height:14px}
+#tools #model{gap:3px;font-size:13px}
+#model span{color:var(--muted)}
+#tools #send{background:var(--fg);color:var(--bg);width:28px;flex:none}
+#send:hover,.primary:hover{opacity:.83}
+#send .ic-stop{width:14px;height:14px}
+#ring{width:12px;height:12px;border:2px solid #bcbcbc;border-top-color:#777;border-radius:50%;transform:rotate(-28deg)}
+body.paused .cr-thinking span,body.paused #pins .spin{animation-play-state:paused!important}
+body.paused .cr-thinking{visibility:hidden}
+#stage .cr-work-thread{width:min(736px,100% - 48px);font-size:14px}
+#stage .cr-work{mask-image:linear-gradient(transparent,#000 19px);scroll-padding:20px}
+#reader,.cr-work{scrollbar-color:#555 transparent;scrollbar-width:thin}
+#reader .cr-question{margin-top:0}
+#reader .cr-response h3{font-size:1em;font-weight:550}
+#reader .cr-thinking{position:relative}
+#reader .cr-continue{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:31px;border:1px solid var(--line);border-radius:18px;gap:4px}
+.cr-continue i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:pulse 1.6s ease-in-out infinite}
+.cr-continue i:nth-child(2){animation-delay:.2s}
+.cr-continue i:nth-child(3){animation-delay:.4s}
+#scrollProgress{position:absolute;appearance:none;inset:3px 0 3px auto;width:8px;height:calc(100% - 6px);margin:0;writing-mode:vertical-lr;cursor:pointer}
+#scrollProgress::-webkit-slider-thumb{appearance:none;width:5px;height:var(--thumb,64px);border-radius:10px;background:#80808099}
+#scrollProgress:hover::-webkit-slider-thumb{background:#a8a8a8}
+#stage:has(.cr-commands[open]) #scrollProgress,.cr-work-active #scrollProgress{display:none}
+@keyframes pulse{0%,100%{opacity:.1}50%{opacity:1}}
+#panel{width:min(290px,33%);border-left:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:7px}
+#panel .heading{padding:0 5px}
+#panel .results{max-height:none}
+#panel .row{font-size:13px}
+#menu,dialog{color:var(--fg);background:var(--panel);border:1px solid var(--border);box-shadow:0 8px 32px #0004;border-radius:14px;padding:6px;outline:none}
+#menu{position:fixed;inset:auto;margin:0;min-width:205px;max-width:min(380px,95vw);max-height:90vh;overflow:auto}
+#menu hr{border:none;border-top:1px solid var(--border);margin:4px}
+.row{height:34px;padding:0 10px;width:100%;justify-content:flex-start;gap:16px;text-align:left}
+.row:hover,.row:focus-visible,.row.selected{background:var(--soft)}
+.row small{margin-left:auto;font-size:12px;color:var(--muted)}
+.row.danger{color:#f86b62}
+dialog{width:min(490px,90vw);max-height:84vh;padding:16px;overflow:auto;border-radius:19px}
+#shade{position:fixed;inset:0;z-index:22;background:#0006}
+#modal{position:fixed;inset:0;margin:auto;z-index:30}
+body:has(#modal[open]) #bar>.spacer,body:has(#modal[open]) #thread>.spacer{app-region:initial}
+body:has(#modal[open]) #bar :is(button:not(.win):not(#switchStyle),#menubar,.oc-tabs){pointer-events:none}
+.heading{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:16px;margin:0 0 10px}
+.heading button{height:26px;width:26px}
+.field{width:100%;height:38px;display:block;background:var(--soft);border:1px solid var(--border);border-radius:10px;margin:10px 0;padding:0 12px}
+.results{overflow:auto;max-height:48vh;scrollbar-width:thin}
+dialog p,.results:empty:after{font-size:13px;color:var(--muted);line-height:1.9}
+.results:empty:after{content:'没有匹配的结果';display:block;padding:20px;text-align:center}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.actions button{padding:6px 13px}
+#toast{position:fixed;bottom:130px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:7px 14px;color:var(--fg);font-size:13px;box-shadow:0 6px 20px #0002;max-width:85%;z-index:20;pointer-events:none}
+input[type=range]{width:100%;accent-color:var(--fg)}
+@media(max-width:1100px){:root{--side:26vw}}
+@media(max-width:930px){:root{--side:28vw}#scrollSide{padding-right:6px}#projects .badge{display:none}#account{gap:4px}#account button{flex-shrink:0}#account button:first-child{flex-shrink:1}}
+@media(max-width:780px){:root{--side:210px}#composer{width:calc(100% - 32px)}#model span{display:none}#tools{gap:2px}#workspace:has(#panel:not([hidden])) #tools .access{display:none}}
+@container (max-width:420px){#tools .access{display:none}#tools #model{font-size:12px}}
+#center{container-type:inline-size}
+@media(prefers-reduced-motion:reduce){.spin,.cr-continue i{animation:none!important}}

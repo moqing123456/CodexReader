@@ -1,0 +1,12 @@
+#modal:has(.sources){width:min(570px,92vw)}
+.source-tabs{display:flex;gap:4px;align-items:center;margin:8px 0 14px}
+.source-tabs button{padding:6px 12px;color:var(--muted);font-size:13px}
+.source-tabs .selected{color:var(--fg);background:var(--soft)}
+.source-tabs .refresh{margin-left:auto}
+.source-note{font-size:12px;margin:10px 4px;color:var(--muted)}
+.source-note.warn{color:#dd8a48}
+.sources .row{height:55px;padding:0 12px}
+.sources .byline{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.sources .row small{padding:4px 9px;border-radius:12px;background:var(--soft);color:var(--nav)}
+.sources .row:hover small{background:var(--fg);color:var(--bg)}
+.sources .results{max-height:min(46vh,450px)}
