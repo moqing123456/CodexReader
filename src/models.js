@@ -22,6 +22,25 @@ const models = [
   ['qwen4-max', 'Qwen4-Max', 'qwen', 'Qwen'],
   ['grok-4.7', 'Grok 4.7', 'grok', 'Grok'],
 ]
+const specialized = [
+  ['hy4','Hy4','hy','腾讯混元'],
+  ['hy4-flash','Hy4 Flash','hy','腾讯混元'],
+  ['minimax-m4','MiniMax M4','mini','MiniMax'],
+  ['doubao-auto','自动','doubao','豆包工作'],
+  ['doubao-seed-2.1','Seed 2.1','doubao','豆包'],
+  ['doubao-seedream-5','Seedream 5.0','doubao','图像'],
+  ['doubao-seedance-2.5','Seedance 2.5','doubao','视频'],
+  ['deepseek-v4.1-flash','DeepSeek-V4.1-Flash','deepseek','DeepSeek'],
+  ['deepseek-v4-pro','DeepSeek-V4-Pro','deepseek','DeepSeek'],
+  ['deepseek-v4-flash','DeepSeek-V4-Flash','deepseek','DeepSeek'],
+  ['qoder-auto','Auto','qoder','智能路由'],
+  ['qoder-fast','Fast','fast','快速'],
+  ['qoder-efficient','Efficient','qoder','经济'],
+  ['trae-auto','Auto','trae','智能选择'],
+  ['seed-code','Seed-Code','doubao','Seed'],
+  ['seed-2.1-pro','Seed-2.1-Pro','doubao','Seed'],
+]
+const byId = new Map([...models, ...specialized].map(item=>[item[0],item]))
 // Keep the simulator's custom names in Codex. OpenCode can display multiple providers.
 const catalogs = {
   codex: { prefix: 'gpt-', plan: 'GPT Pro 500', badge: 'openai', preferred: 'gpt-6.3-ultra' },
@@ -29,6 +48,16 @@ const catalogs = {
   kimi: { prefix: 'kimi-', plan: 'Kimi Pro', badge: 'kimi', preferred: 'kimi-k3.1-pro' },
   opencode: { plan: 'OpenCode Go', badge: 'opencode', preferred: 'claude-opus-5.6' },
   claude: { prefix: 'claude-', plan: 'Claude Max', badge: 'claude', preferred: 'claude-opus-5.6' },
+  workbuddy: { plan:'WorkBuddy 旗舰版', badge:'hy', preferred:'hy4',
+    ids:['hy4','hy4-flash','deepseek-v4.1-flash','kimi-k3.2-flash','minimax-m4','qwen4-max','glm-5.4'],
+    labels:['快速','均衡','极致'], defaultMode:1 },
+  doubao: { prefix:'doubao-', plan:'豆包高级套餐', badge:'doubao', preferred:'doubao-auto' },
+  harness: { plan:'DeepSeek 预览版', badge:'deepseek', preferred:'deepseek-v4.1-flash',
+    ids:['deepseek-v4.1-flash','deepseek-v4-pro','deepseek-v4-flash'], labels:['快速','High','无限模式'], defaultMode:1 },
+  qoder: { plan:'Qoder Pro', badge:'qoder', preferred:'qoder-efficient',
+    ids:['qoder-auto','qoder-fast','qoder-efficient','qwen4-max','deepseek-v4-pro','deepseek-v4-flash'] },
+  trae: { plan:'TRAE Pro', badge:'trae', preferred:'trae-auto',
+    ids:['trae-auto','seed-code','seed-2.1-pro','glm-5.3','deepseek-v4-pro','kimi-k3.1-pro','qwen4-max'] },
 }
 const modes = [
   ['fast', '高速模式', 'fast'],
@@ -39,6 +68,11 @@ const modes = [
 const radial = (n, path) => Array.from({ length: n }, (_, i) =>
   `<path transform="rotate(${i * 360 / n} 12 12)" d="${path}"/>`).join('')
 const marks = {
+  hy: '<path d="M4 10a6 6 0 0 1 9-6l6 4a6 6 0 0 1-4 11L5 14a4 4 0 0 1 5-7l9 5M5 12l7 4M3 12a6 6 0 0 0 8 8"/>',
+  mini: '<path d="M2 15V9l5 6 5-9 5 9 5-6v6M6 18h12"/>',
+  doubao: '<path fill="currentColor" stroke="none" d="M4 4q8-5 15 1c6 5 2 16-6 16l-9 1 2-4Q-1 11 4 4Z"/><path d="m6 12 4-3 3 5 5-4" stroke="white"/>',
+  qoder: '<path stroke-width="3" d="M20 20h-8a8.5 8.5 0 1 1 6-2.4L14 14"/>',
+  trae: '<path d="M3 6h18v13H3zM7 10v4m10-4v4M12 6V3M1 11v4m22-4v4" stroke-width="2.4"/>',
   ultra: '<path d="M3 7 8 12 12 4 16 12 21 7 18 17H6ZM7 20H17"/>',
   soul: '<path d="M12 2C2 2-2 17 9 21c5 2 11-1 13-8A8 8 0 0 1 12 2Z"/><path d="M18 2v6m-3-3h6"/>',
   openai: radial(6, 'M8.6 10V6a4.5 4.5 0 0 1 8.3-1.6L20 9.6M8.6 10l3.4-2'),
@@ -62,7 +96,7 @@ function mark(name) {
 export function initModels() {
   const trigger = document.querySelector('#model')
   const skin = () => document.documentElement.dataset.skin || localStorage.skin || 'codex'
-  let currentCatalog, choices
+  let currentCatalog, choices, displayModes
   const picker = document.createElement('div')
   picker.id = 'modelPicker'
   picker.popover = 'manual'
@@ -71,9 +105,7 @@ export function initModels() {
   picker.innerHTML = `
     <header>选择模型<button type="button" aria-label="关闭" class="mp-close">${icon('close')}</button></header>
     <div class="mp-list" role="group" aria-label="模型"></div>
-    <div class="mp-modes" role="group" aria-label="模式">
-      ${modes.map(([id, name, logo]) => `<button type="button" data-mode="${id}">${mark(logo)}${name}</button>`).join('')}
-    </div>
+    <div class="mp-modes" role="group" aria-label="模式"></div>
     <footer><span class="mp-plan"></span><small>本地演示 · 不调用模型</small></footer>`
   document.body.append(picker)
   trigger.setAttribute('aria-haspopup', 'dialog')
@@ -86,7 +118,12 @@ export function initModels() {
     const catalog = catalogs[name] || catalogs.codex
     if (currentCatalog !== catalog) {
       currentCatalog = catalog
-      choices = models.filter(([id,,,provider]) => catalog.prefix ? id.startsWith(catalog.prefix) : provider !== '模拟')
+      choices = catalog.ids ? catalog.ids.map(id=>byId.get(id)) :
+        catalog.prefix ? [...byId.values()].filter(([id])=>id.startsWith(catalog.prefix)) :
+        models.filter(([,,,provider])=>provider!=='模拟')
+      displayModes = modes.map(([id,label,logo],i)=>[id,catalog.labels?.[i]??label,logo])
+      picker.querySelector('.mp-modes').innerHTML = displayModes.map(([id, label, logo]) =>
+        `<button type="button" data-mode="${id}">${mark(logo)}${label}</button>`).join('')
       picker.querySelector('.mp-list').innerHTML = choices.map(([id, title, logo, provider]) =>
         `<button type="button" data-model="${id}" aria-label="${title}">
           ${mark(logo)}<span>${title}</span><small${provider === '模拟' ? ' class="mp-demo"' : ''}>${provider}</small>${mark('check')}
@@ -95,7 +132,7 @@ export function initModels() {
     }
     const model = choices.find(([id]) => id === localStorage['previewModel:' + name])
       || choices.find(([id]) => id === catalog.preferred) || choices[0]
-    const mode = modes.find(([id]) => id === localStorage['previewMode:' + name]) || modes[0]
+    const mode = displayModes.find(([id]) => id === localStorage['previewMode:' + name]) || displayModes[catalog.defaultMode??0]
     trigger.dataset.preview = model[0]
     trigger.title = model[1] + ' · ' + mode[1]
     trigger.setAttribute('aria-label', '选择模型，' + trigger.title)

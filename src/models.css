@@ -18,6 +18,9 @@
 .mp-gemini, .mp-glm, .mp-kimi, .mp-deepseek { --mp-color: #4087fa }
 .mp-claude { --mp-color: #ea7036; stroke-width: 2.3 }
 .mp-qwen { --mp-color: #925ef5 }
+.mp-trae,.mp-qoder { --mp-color:#10be85 }
+.mp-doubao,.mp-hy { --mp-color:#388cf8 }
+.mp-mini { --mp-color:#f44871 }
 .mp-fast { --mp-color: #e69a1a }
 
 #modelPicker {

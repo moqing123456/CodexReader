@@ -16,8 +16,15 @@ const variants=[
   ['zcode','GLM Coding Plan','glm-5.3-flash','glm-'],
   ['kimi','Kimi','kimi-k3.2-flash','kimi-'],
   ['opencode','OpenCode Go','gemini-4-carbon',null],
-  ['claude','Claude Max','claude-sonnet-5.6','claude-']
+  ['claude','Claude Max','claude-sonnet-5.6','claude-'],
+  ['workbuddy','WorkBuddy','hy4-flash',null],
+  ['doubao','豆包','doubao-seed-2.1','doubao-'],
+  ['harness','DeepSeek','deepseek-v4-pro','deepseek-'],
+  ['qoder','Qoder','qoder-efficient',null],
+  ['trae','TRAE','seed-code',null]
 ]
+const shortcut=i=>i===9?'Control+Alt+0':'Control+'+(i+1)
+const unlimitedLabel=skin=>skin==='workbuddy'?'极致':'无限模式'
 let app=await launch()
 try{
   const errors=[]
@@ -51,8 +58,12 @@ try{
     const ids=await $('#modelPicker [data-model]').evaluateAll(nodes=>nodes.map(n=>n.dataset.model))
     assert(ids.length>0,skin+' empty list')
     if(prefix)assert(ids.every(id=>id.startsWith(prefix)),skin+' unexpected models: '+ids)
-    else for(const family of ['gpt-','glm-','kimi-','claude-','gemini-']){
-      assert(ids.some(id=>id.startsWith(family)),'OpenCode missing '+family)
+    else {
+      const providers=await $('#modelPicker [data-model] small').allTextContents()
+      assert(new Set(providers.filter(name=>name && name!=='模拟')).size>=2,skin+' expected multiple providers')
+      if(skin==='opencode')for(const family of ['gpt-','glm-','kimi-','claude-','gemini-']){
+        assert(ids.some(id=>id.startsWith(family)),'OpenCode missing '+family)
+      }
     }
   }
   await key('ArrowRight')
@@ -94,17 +105,20 @@ try{
   assert.match(await $('#model').getAttribute('data-preview'),/^claude-/)
   for(const [i,variant] of variants.entries()){
     const [skin,,model]=variant
-    await key('Control+'+(i+1))
+    await key(shortcut(i))
     await openPicker(variant)
     for(const mode of ['fast','ultra','unlimited']){
       const b=$('#modelPicker [data-mode="'+mode+'"]')
       await b.click()
       assert.equal(await b.getAttribute('aria-pressed'),'true')
+      if(mode==='unlimited')assert((await b.innerText()).includes(unlimitedLabel(skin)),skin+' mode label')
     }
-    await page.screenshot({path:skin==='codex'?'work/models.png':'work/models-'+skin+'.png'})
+    await page.screenshot({path:'work/models-'+skin+'.png'})
+    if(skin==='codex')await page.screenshot({path:'work/models.png'})
     await $('#modelPicker [data-model="'+model+'"]').click()
     await checkClosed()
     assert.equal(await $('#model').getAttribute('data-preview'),model)
+    assert((await text('#model')).includes(unlimitedLabel(skin)),skin+' selected mode')
     await $('#model').click()
     await key('F8')
     await checkClosed()
@@ -116,11 +130,11 @@ try{
   app=await launch()
   page=await firstWindow()
   assert.deepEqual(stored,await profile())
-  assert.equal(await $('html').getAttribute('data-skin'),'claude')
+  assert.equal(await $('html').getAttribute('data-skin'),variants.at(-1)[0])
   for(const [i,variant] of variants.entries()){
-    await key('Control+'+(i+1))
+    await key(shortcut(i))
     assert.equal(await $('#model').getAttribute('data-preview'),variant[2])
-    assert.match(await text('#model'),/无限模式/)
+    assert((await text('#model')).includes(unlimitedLabel(variant[0])),variant[0]+' restored mode')
     await openPicker(variant)
     assert.equal(await $('#modelPicker [data-model][aria-pressed=true]').getAttribute('data-model'),variant[2])
     assert.equal(await $('#modelPicker [data-mode][aria-pressed=true]').getAttribute('data-mode'),'unlimited')
@@ -129,5 +143,5 @@ try{
     assert.equal(await $('#scrollProgress').inputValue(),position)
   }
   assert.deepEqual(errors,[])
-  console.log('PASS 24 examples, five plan footers, model families, legacy fallback, modes, independent restart and reading position')
+  console.log('PASS 24 examples, ten plan footers, model families, legacy fallback, modes, independent restart and reading position')
 }finally{await app.close()}

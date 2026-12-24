@@ -10,7 +10,7 @@ const app=await electron.launch({
   ...(packaged?{executablePath:resolve('release/CodexReader/CodexReader.exe')}:{}),
   env:{...process.env,CODEXREADER_TEST_DIR:dir},timeout:25000
 })
-const variants=['codex','zcode','kimi','opencode','claude']
+const variants=['codex','zcode','kimi','opencode','claude','workbuddy','doubao','harness','qoder','trae']
 try{
   const p=await app.firstWindow()
   const errors=[]
@@ -25,7 +25,7 @@ try{
     await p.waitForTimeout(220)
     await key('ArrowRight')
     const anchor=await offset()
-    for(const i of [1,2,3,4,0]){
+    for(const i of [5,6,7,8,9,1,2,3,4,0]){
       const name=variants[i]
       await $('#switchStyle').click()
       await $('#menu button').nth(i).click()
@@ -40,6 +40,21 @@ try{
       await p.screenshot({path:'work/'+name+'-'+w+'.png'})
       assert.equal(await $('#composer').evaluate(n=>n.scrollWidth-n.clientWidth),0)
       assert.equal(await $('#reader').evaluate(n=>n.scrollWidth-n.clientWidth),0)
+      const panels={
+        doubao:['.db-result','.db-doc',false],
+        qoder:['.qd-show','.qd-rail',true],
+        trae:['.tr-active','.tr-changes',true],
+      }
+      if(w===1280 && panels[name]){
+        const [button,pane,initial]=panels[name]
+        assert.equal(await $(pane).isVisible(),initial)
+        for(const visible of [!initial,initial]){
+          await $(button).click()
+          await $(pane).waitFor({state:visible?'visible':'hidden'})
+          await p.waitForTimeout(150)
+          assert.equal(await offset(),anchor)
+        }
+      }
       await key('ArrowRight')
       assert.notEqual(await offset(),anchor)
       await key('ArrowLeft')
@@ -57,7 +72,7 @@ try{
       await $('.cr-commands summary').first().click()
     }
     assert.deepEqual(errors,[])
-    assert.equal(await $('.z-steps,#kimiStats,.oc-tabs').count(),0)
+    assert.equal(await $('.z-steps,#kimiStats,.oc-tabs,.ds-folder,.qd-dock,.qd-rail,.db-doc,.cl-panes,.tr-active,.wb-nav').count(),0)
     console.log('PASS: all skins',w,h)
   }
 }finally{await app.close()}

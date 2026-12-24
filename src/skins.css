@@ -17,3 +17,14 @@
 #shelf:not([data-mode=all])+section{display:none}
 body.covered [data-action=typography]{display:none}
 @media(max-width:800px){#bar #switchStyle{padding:0 6px}#menubar button{padding:0 7px}}
+#menu.skin-menu:popover-open{display:grid;grid-template-columns:1fr 1fr;column-gap:5px;width:min(450px,95vw);max-width:95vw;padding:7px}
+#menu.skin-menu>:not(.skin-choice){grid-column:1/-1}
+#menu.skin-menu .row{height:32px;font-size:13px;gap:6px}
+#menu.skin-menu .skin-choice{height:37px;padding-inline:9px;border-radius:8px}
+#menu.skin-menu .skin-choice.selected{background:var(--soft);font-weight:650}
+#menu.skin-menu .skin-choice small{font-size:11px;font-variant-numeric:tabular-nums}
+#menu.skin-menu hr{height:1px;background:var(--border)}
+@media(max-height:560px){
+  #menu.skin-menu .skin-choice{height:32px}
+  #menu.skin-menu .row{height:30px}
+}

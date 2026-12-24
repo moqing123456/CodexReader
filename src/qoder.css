@@ -1,0 +1,95 @@
+html[data-skin=qoder]{
+  --qd-tint:#84bfa0;--qd-dock:#304744cc;--qd-start:#1c3535;--qd-end:#262d2c;
+  --chrome:#192123;--bg:#181a1c;--fg:#eceeed;--nav:#e3e7e5;--muted:#9da5a2;--line:#303735;
+  --composer:#202223;--active:#ffffff17;--soft:#2b302e;--panel:#242828;--border:#3d4441;
+  --side:clamp(277px,22.5vw,336px);--qd-float:54px;
+  &.light{
+    --chrome:#e5ece9;--bg:#fff;--fg:#252826;--nav:#313737;--muted:#717b79;
+    --border:#dfe4e0;--soft:#f4f6f5;--composer:#fdfdfd;--panel:white;--line:#edf0ed;
+    --active:#50695e18;--hover:#53665c13;--ghost:#929995;--qd-tint:#49755c;
+    --qd-dock:#ffffffb0;--qd-start:#c3e2e5;--qd-end:#edeadf;
+  }
+  & body{background:radial-gradient(ellipse at 10% 34%,var(--qd-start),transparent 58%),linear-gradient(65deg,var(--qd-end),var(--chrome) 69%)}
+  & #bar{height:40px;color:var(--nav);padding-left:8px}
+  & #bar #switchStyle{order:-1;font:650 15px 'Segoe UI',sans-serif;padding-inline:5px;gap:5px;height:31px}
+  & #switchStyle>svg:first-child{color:var(--qd-tint)}
+  & #bar #menubar,& #brand{display:none}
+  & #bar button:first-child{margin-left:5px}
+  & #side{padding-left:var(--qd-float)}
+  & #scrollSide{border-radius:14px 0 0 0;padding:7px 4px 8px 9px;scrollbar-gutter:auto;scrollbar-color:transparent transparent}
+  & #scrollSide:hover{scrollbar-color:#78858255 transparent}
+  & #side{min-width:calc(192px + var(--qd-float))}
+  & #scrollSide,& #account{background:color-mix(in srgb,var(--bg) 62%,transparent)}
+  & .qd-dock{position:absolute;top:46%;left:8px;transform:translateY(-50%);background:var(--qd-dock);
+    border:1px solid #ffffff36;border-radius:20px;display:flex;flex-direction:column;gap:3px;padding:5px;
+    box-shadow:0 2px 14px #0f2c2020}
+  & .qd-dock button{width:28px;height:29px;border-radius:50%}
+  & .qd-dock button:first-child{background:var(--fg);color:var(--bg)}
+  & .qd-dock button:nth-child(2){background:var(--bg);color:var(--qd-tint);box-shadow:0 2px 7px #1c252313}
+  & .qd-dock button:nth-child(3){position:relative}
+  & .qd-dock button:nth-child(3)::after{content:'';position:absolute;right:2px;top:4px;width:6px;height:6px;background:#4086f8;border-radius:50%}
+  & .qd-dock button:last-child{margin-top:10px;color:var(--qd-tint)}
+  & #scrollSide button{font-size:13px;font-weight:400;height:31px;padding-inline:8px;border-radius:6px;gap:7px}
+  & #scrollSide nav>button:not(.qd-nav),& #projects .badge{display:none}
+  & .qd-tabs{display:flex;gap:4px;margin:12px 5px 16px}
+  & #scrollSide .qd-tabs button{font-size:12px;width:auto;height:27px;color:var(--muted);gap:5px}
+  & #scrollSide .qd-tabs button:first-child{background:var(--bg);box-shadow:0 1px 2px #0001;color:var(--fg)}
+  & #scrollSide .qd-pinned button:not(:first-child){color:var(--muted);padding-left:20px}
+  & #scrollSide .qd-pinned button:not(:first-child) svg{opacity:.45}
+  & #shelf:not([data-mode=all]) .qd-pinned{display:none}
+  & #scrollSide .label{color:var(--muted);font-size:12px}
+  & #shelf .shelf-head{margin-top:14px}
+  & #account{height:46px;padding:0 7px;gap:3px}
+  & #account .avatar{background:#49755c}
+  & #account .ic{width:16px;height:16px;color:var(--muted)}
+  & main{border:none;border-radius:14px 14px 10px 10px;box-shadow:0 3px 16px #1e282312;margin:0 7px 7px 0}
+  & #thread{height:43px;padding-inline:12px;color:var(--muted)}
+  & #thread button:first-child{max-width:calc(100% - 174px);font-size:13px;color:var(--fg)}
+  & #thread [data-action=title] .ic-down{display:none}
+  & #thread [data-action=title]::after{content:'···';letter-spacing:2px;color:var(--muted)}
+  & .qd-rail{width:clamp(202px,18vw,296px);padding:11px 16px 14px 5px;overflow:auto;scrollbar-width:thin;font-size:13px}
+  & #workspace:has(#panel:not([hidden])) .qd-rail{display:none}
+  & .qd-summary{background:var(--soft);border-radius:14px;padding:12px 13px;color:var(--muted)}
+  & .qd-summary>div{display:flex;gap:7px;align-items:center;color:var(--qd-tint)}
+  & .qd-summary p{margin:9px 0 1px;font-weight:400;line-height:1.7}
+  & .qd-rail details{margin-top:17px}
+  & .qd-rail summary{display:flex;justify-content:space-between;align-items:center;padding:6px;color:var(--muted);cursor:pointer}
+  & .qd-rail details:not([open]) svg{transform:rotate(-90deg)}
+  & .qd-rail button{padding:7px 6px;font:400 12px 'Segoe UI',sans-serif;width:100%;justify-content:flex-start}
+  & .qd-rail button .ic{color:var(--qd-tint)}
+  & #reader .cr-page,& #stage .cr-work-thread{width:min(830px,100% - 50px);font-weight:400}
+  & .cr-question,& .cr-work-prompt{background:color-mix(in srgb,#86be80 16%,var(--bg));border-radius:10px;padding:8px 13px}
+  & #reader .cr-commands summary{font-size:13px}
+  & #reader .cr-thinking{font-size:13px;color:var(--qd-tint)}
+  & #composer{width:min(850px,100% - 36px);border-radius:16px;gap:13px;margin-bottom:0;padding:12px 7px 6px;box-shadow:0 2px 4px #15261505}
+  & #input{padding:0 6px}
+  & #tools{border-top:1px dashed var(--line);padding-top:6px;gap:5px}
+  & #tools .qd-clip{order:-1}
+  & #tools [data-action=plus]{order:-2;border:1px solid var(--border);border-radius:8px}
+  & #tools .access{color:var(--nav);font-size:12px;gap:4px}
+  & #tools [data-action=progress]{display:none}
+  & #tools #send{background:#4e755e;color:#fff;border-radius:8px}
+  & #send .ic-stop{display:none}
+  & #send:has(.ic-stop)::after{content:'↑';font-size:18px}
+  & .qd-foot{width:min(850px,100% - 36px);margin:4px auto 7px;display:flex;align-items:center;justify-content:space-between}
+  & .qd-foot button{padding:4px 5px;font-size:12px;color:var(--muted);gap:5px}
+  & .qd-foot .ic{width:14px}
+  @media(max-width:1120px){
+    & #workspace{position:relative}
+    & .qd-rail{position:absolute;top:0;right:0;bottom:0;background:var(--bg);width:250px;padding-left:14px;box-shadow:-6px 4px 20px #0001;z-index:5}
+  }
+  @media(max-width:900px){
+    --side:218px;--qd-float:0px;
+    & .qd-dock{display:none}
+    & #layout{padding-left:6px}
+  }
+  @media(max-height:610px){
+    & #composer{gap:4px;padding-top:7px}
+    & .qd-foot{margin:0 auto}
+    & .qd-pinned{display:none}
+  }
+  @container (max-width:520px){
+    & #tools .qd-clip,& #tools .access{display:none}
+    & #reader .cr-page,& #stage .cr-work-thread{width:calc(100% - 30px)}
+  }
+}

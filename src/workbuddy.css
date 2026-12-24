@@ -1,0 +1,135 @@
+html[data-skin=workbuddy] {
+  color-scheme: dark;
+  --bg: #141414;
+  --chrome: #202020;
+  --fg: #f1f1f1;
+  --nav: #ebebeb;
+  --muted: #a3a3a5;
+  --ghost: #88888a;
+  --soft: #272727;
+  --line: #2e2e2e;
+  --hover: #303030;
+  --active: #393939;
+  --border: #353536;
+  --panel: #262626;
+  --composer: #1f1f1f;
+  --side: 232px;
+  --wb-green: #22cba6;
+  font: 400 14px/1.5 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  & .wb-mark { display: block; width: 19px; height: 19px; flex: none; color: var(--wb-green) }
+  & #bar { height: 29px; gap: 0; padding-left: 5px; color: var(--nav) }
+  & #bar .win { margin-left: 0; width: 44px; height: 29px }
+  & #bar .win svg { width: 13px; height: 13px }
+  & #bar > button:first-child { margin-left: 0 }
+  & #bar :is([data-action=prev], [data-action=next]) { display: none }
+  & #bar .wb-tool { width: 26px }
+  & #menubar { padding-left: 7px; gap: 1px }
+  & #menubar button { font-size: 12px; padding-inline: 8px }
+  & #bar #switchStyle { color: var(--fg); width: fit-content; font: 700 14px/1.3 "Segoe UI", sans-serif; padding: 0 4px; gap: 4px }
+  & #switchStyle i[data-icon=grid] { display: none }
+  & #switchStyle i[data-icon=down] { color: var(--muted) }
+  & body:not(.collapsed) #bar #switchStyle { position: fixed; top: 35px; left: 12px; height: 36px }
+  & body:not(.collapsed) #switchStyle .wb-mark { display: none }
+  & body:not(.collapsed) #switchStyle span { display: flex; flex-direction: column; text-align: left }
+  & body:not(.collapsed) #switchStyle span::after { content: 'V5.8.2'; font-size: 10px; color: var(--ghost); font-weight: 400 }
+  & #brand { height: 51px; justify-content: flex-end; padding: 0 10px 0 0 }
+  & #brand > :not(.wb-discover) { display: none }
+  & #brand .wb-discover { width: auto; gap: 4px; border-radius: 16px; background: #292929; padding-inline: 8px; font-size: 12px; color: var(--muted) }
+  & #brand .wb-discover:hover { color: var(--fg); background: var(--active) }
+  & #scrollSide { scrollbar-gutter: auto; padding: 7px 8px 10px; mask-image: none; scrollbar-color: #434343 transparent }
+  & #scrollSide nav > button:not(.wb-nav, [data-action=auto]) { display: none }
+  & #scrollSide button { height: 33px; padding: 0 10px; gap: 8px; border-radius: 8px; font-weight: 400 }
+  & #scrollSide nav button .ic { width: 16px; height: 16px }
+  & #scrollSide nav small { font-size: 9px; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 1px 4px; margin-left: -3px }
+  & .wb-nav em { font-size: 11px; font-style: normal; color: var(--ghost); margin-left: auto }
+  & #autoIcon { margin-left: auto }
+  & #autoIcon:not(.enabled) { display: none }
+  & #scrollSide button.label { height: 29px; color: var(--muted); font-size: 12px }
+  & #shelf .shelf-head { margin: 15px 0 3px }
+  & #shelf[data-mode=all] .label, & #scrollSide button[data-action=projectToggle] { font-size: 0; gap: 2px }
+  & #shelf[data-mode=all] .label::before { content: '任务 (' attr(data-tasks) ')'; font-size: 12px }
+  & #scrollSide button[data-action=projectToggle]::before { content: '空间 (3)'; font-size: 12px }
+  & #scrollSide .label .ic { opacity: .7 }
+  & #scrollSide #switchShelf .ic { width: 14px; height: 14px }
+  & #scrollSide #pins .pin { height: 32px; font-size: 13px }
+  & #scrollSide #pins .pin.active { font-weight: 600 }
+  & #pins .pin:not(.active):not(:hover)::after { content: '1天前'; font-size: 11px; color: var(--ghost); margin-left: auto }
+  & #pins .pin:not(.active):not(:hover):nth-child(n+4)::after { content: '5天前' }
+  & #pins .pin:not(.active):not(:hover):nth-child(n+7)::after { content: '12天前' }
+  & #pins .pin.active .spin { border-color: var(--wb-green) #484848 var(--wb-green) var(--wb-green) }
+  & #projects .badge { display: none }
+  & #projects button { font-size: 13px }
+  & #account { height: 49px; padding: 0 11px 0 5px; gap: 5px; color: var(--nav); border-top: 1px solid var(--line); font-size: 13px }
+  & #account button:first-child { height: 34px; gap: 9px }
+  & #account .avatar { background: linear-gradient(135deg,#20bbac,#0f9378); width: 27px; height: 27px; font-size: 11px; font-weight: 650 }
+  & #account .ic { width: 16px; height: 16px; color: var(--nav) }
+  & main { border: 0; border-radius: 0 }
+  & #thread { height: 52px; padding: 0 9px 0 15px; gap: 4px }
+  & #thread button:first-child { width: auto; max-width: calc(100% - 220px); padding: 0 6px; font-size: 16px; font-weight: 650 }
+  & #thread button:first-child i { display: none }
+  & #thread button:not(:first-child) { width: 30px; color: var(--nav) }
+  & #thread .ic { width: 16px; height: 16px }
+  & .wb-code .wb-mark { color: #727fff; width: 18px; height: 18px }
+  & #reader .cr-page, & #stage .cr-work-thread { width: min(801px, 100% - 74px); padding: 12px 0 10px }
+  & #reader .cr-page { gap: 15px }
+  & #reader .cr-question, & .cr-work-prompt { padding: 9px 14px; border-radius: 13px; background: #262626 }
+  & .wb-author { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 22px; user-select: none }
+  & .wb-author strong { font-weight: 600 }
+  & .wb-author span { font-size: 12px; color: var(--ghost) }
+  & .wb-author .wb-mark { width: 21px; height: 21px; color: #696e86 }
+  & .cr-response { gap: 13px }
+  & .cr-commands summary { font-size: 13px; gap: 6px; color: var(--muted) }
+  & .cr-commands summary:hover { color: var(--fg) }
+  & .cr-thinking { font-size: 13px }
+  & .cr-thinking::after { content: '已消耗 ◇ 0.49'; color: var(--muted); border-left: 1px solid var(--border); margin-left: 10px; padding-left: 10px }
+  & #reader .cr-continue { border-radius: 50%; width: 28px; height: 28px; background: var(--soft); color: var(--fg) }
+  & #reader .cr-continue i { display: none }
+  & #reader .cr-continue::before { content: '↓'; font-size: 17px }
+  & #composer {
+    position: relative; background: var(--composer); border: 1px solid var(--border); border-radius: 19px;
+    width: min(824px, 100% - 48px); padding: 12px 13px; margin: 16px auto 0; gap: 20px;
+  }
+  & #composer:focus-within { border-color: #585858 }
+  & #input { padding: 2px; font-size: 14px; min-height: 44px }
+  & #tools { gap: 9px }
+  & #tools .access { gap: 4px; color: var(--nav); font-size: 12px }
+  & #tools .access .ic { width: 15px; height: 15px }
+  & #tools .ic-mic { width: 17px; height: 17px }
+  & #ring { width: 13px; height: 13px; border-color: #525252 #525252 #525252 #bcbcbc }
+  & #tools #send { height: 30px; width: 30px; border-radius: 50%; background: var(--fg); color: var(--bg) }
+  & #tools #send .ic-stop { width: 16px; height: 16px }
+  & .wb-buddy { position: absolute; pointer-events: none; width: 62px; bottom: 100%; right: 22px }
+  & .wb-footnote { text-align: center; color: var(--ghost); font-size: 11px; line-height: 25px }
+  @container sidebar (width < 223px) {
+    & #brand .wb-discover .ic { display: none }
+  }
+  @media (max-width: 930px) {
+    --side: 206px;
+    & #thread .wb-search, & #thread .wb-code { display: none }
+    & #thread button:first-child { max-width: calc(100% - 150px); font-size: 14px }
+  }
+  @media (max-height: 625px) {
+    & #brand { height: 44px }
+    & #scrollSide { padding-top: 1px }
+    & #scrollSide nav button { height: 28px }
+    & #shelf .shelf-head { margin-top: 6px }
+    & #thread { height: 40px }
+    & #composer { gap: 5px; padding: 7px 9px; margin-top: 5px }
+    & #input { min-height: 36px }
+    & .wb-footnote { line-height: 20px }
+    & .wb-buddy { display: none }
+    & #reader .cr-page, & #reader .cr-response { gap: 8px; padding: 5px 0 }
+  }
+  @container (width < 620px) {
+    & #reader .cr-page, & #stage .cr-work-thread { width: calc(100% - 36px) }
+    & #composer { width: calc(100% - 24px) }
+    & #tools { gap: 3px }
+  }
+  @container (width < 470px) {
+    & #tools .access, & .cr-thinking::after, & .wb-buddy { display: none }
+    & #reader .cr-page { width: calc(100% - 24px) }
+  }
+  @container (height < 280px) {
+    & .wb-author { display: none }
+  }
+}

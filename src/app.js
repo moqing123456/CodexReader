@@ -112,7 +112,8 @@ function renderLeft(){
   const mode=covered?'all':sidebarMode
   $('#switchShelf').hidden=covered
   $('#shelf').dataset.mode=mode
-  $('#shelf .label').firstChild.nodeValue=mode==='toc'?'章节':mode==='shelf'?'书架':root.dataset.skin==='zcode'?'任务列表':'置顶'
+  const groupNames={zcode:'任务列表',harness:'工作区',qoder:'近期任务'}
+  $('#shelf .label').firstChild.nodeValue=mode==='toc'?'章节':mode==='shelf'?'书架':groupNames[root.dataset.skin]||'置顶'
   for(const btn of $('#switchShelf').children)btn.classList.toggle('selected',btn.dataset.action===mode)
   left.hidden=mode!=='toc'
   if(left.hidden){left.replaceChildren();return}
@@ -393,7 +394,7 @@ function settings(){
     row('会话示例',examples),
     row('字体、字号和行距',typography.open,'Ctrl+D'),
     row('在线书源',networkBooks,'Ctrl+L'),
-    row('切换外观',()=>{theme();settings()},prefs.theme==='light'?'浅色':'深色'),
+    row('切换外观',()=>{theme();settings()},root.classList.contains('light')?'浅色':'深色'),
     row('自动翻页间隔',()=>{
       const options=[10,15,20,30,45,60,90,120]
       seconds=options[(options.indexOf(seconds)+1)%options.length]
@@ -405,11 +406,7 @@ function settings(){
 }
 function help(){
   dialog('键盘快捷键', ...[
-    ['切回 Codex','Ctrl+1'],
-    ['切换到 ZCode','Ctrl+2'],
-    ['切换到 Kimi Code','Ctrl+3'],
-    ['切换到 OpenCode','Ctrl+4'],
-    ['切换到 Claude Code','Ctrl+5'],
+    ...skins.help,
     ['随机换一组会话示例','Ctrl+Shift+R'],
     ['向前 / 向后翻页','← / →'],['导入本地 TXT 或 EPUB','Ctrl+O'],['资料空间','Ctrl+K'],
     ['上一章 / 下一章','Alt+← / Alt+→'],['在线书源 / 阅读排版','Ctrl+L / Ctrl+D'],
@@ -512,7 +509,7 @@ document.addEventListener('keydown',e=>{
     if(!e.repeat)shuffle()
     return
   }
-  if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^[1-5]$/.test(k)){
+  if((e.ctrlKey||e.metaKey)&&(!e.altKey?/^[1-9]$/.test(k):k==='0')){
     e.preventDefault()
     models.close()
     dismiss()

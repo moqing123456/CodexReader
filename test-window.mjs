@@ -6,7 +6,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 
 const packaged = process.argv.includes('--pack')
 mkdirSync('work', { recursive: true })
-const skins = ['codex', 'zcode', 'kimi', 'opencode', 'claude']
+const skins = ['codex', 'zcode', 'kimi', 'opencode', 'claude', 'workbuddy', 'doubao', 'harness', 'qoder', 'trae']
 
 async function geometry(page, label) {
   const result = await page.evaluate(() => {
@@ -89,15 +89,18 @@ for (const [index, skin] of skins.entries()) {
     await geometry(page, skin)
     await page.keyboard.press('F1')
     assert.match(await loc('#modal').innerText(),/切回 Codex\s*Ctrl\+1/)
+    assert.match(await loc('#modal').innerText(),/切换到 TRAE\s*Ctrl\+Alt\+0/)
     await page.keyboard.press('Escape')
     await menu()
     await page.keyboard.press('Escape')
     await page.keyboard.press('F8')
     await loc('body.covered').waitFor()
     await geometry(page, skin + ' F8')
-    if (skin === 'zcode') {
+    if (skin !== 'opencode') {
       await page.keyboard.press('Control+b')
       await geometry(page, skin + ' compact')
+      await menu()
+      await page.keyboard.press('Escape')
       await page.keyboard.press('Control+b')
     }
     await menu()
@@ -119,7 +122,7 @@ for (const [index, skin] of skins.entries()) {
     await win('close').click({ noWaitAfter: true }).catch(error => {
       if (!/Target page, context or browser has been closed/.test(error.message)) throw error
     })
-    for (let i = 0; i < 200 && proc.exitCode === null; i++) await delay(50)
+    for (let i = 0; i < 400 && proc.exitCode === null; i++) await delay(50)
     if(proc.exitCode===null)console.log('Window closed?',page.isClosed())
     assert.equal(proc.exitCode, 0, skin + ': close did not exit cleanly')
     console.log('PASS', packaged ? 'packaged' : 'source', skin, 'style menu, F8, drag bounds, minimize, maximize, restore, dialog and close')

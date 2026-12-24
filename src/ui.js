@@ -38,19 +38,22 @@ export function dismiss(){
   modal.replaceChildren()
   toast('')
 }
-export function popup(anchor, items) {
+export function popup(anchor, items, kind='') {
   closeMenu()
+  menu.className=kind
   menu.replaceChildren()
   for(const item of items){
     if(!item) continue
     menu.append(item==='-' ? el('hr') : row(...item))
   }
   menu.showPopover()
+  menu.scrollTop=0
   const rect=anchor.getBoundingClientRect?.() || {
     left:anchor.clientX,top:anchor.clientY,bottom:anchor.clientY
   }
   const x=Math.min(innerWidth-menu.offsetWidth-6,rect.left)
-  const y=rect.bottom+4+menu.offsetHeight < innerHeight ? rect.bottom+4 : rect.top-menu.offsetHeight-4
+  const y=rect.bottom+4+menu.offsetHeight < innerHeight ? rect.bottom+4 :
+    rect.top>=menu.offsetHeight+8?rect.top-menu.offsetHeight-4:innerHeight-menu.offsetHeight-5
   menu.style.left=Math.max(x,5)+'px'
   menu.style.top=Math.max(y,5)+'px'
 }
@@ -102,10 +105,12 @@ document.addEventListener('keydown',e=>{
   if(modal.open && e.key==='Escape' && !e.isComposing){dismiss();e.preventDefault();return}
   if(!menu.matches(':popover-open')) return
   if(e.key==='Escape') { closeMenu();e.preventDefault();return }
-  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  const grid=menu.classList.contains('skin-menu')
+  if(!['ArrowUp','ArrowDown'].includes(e.key)&&!(grid&&['ArrowLeft','ArrowRight'].includes(e.key)))return
   const buttons=[...menu.querySelectorAll('button')]
   const index=buttons.indexOf(document.activeElement)
-  buttons[index<0?0:(index+(e.key==='ArrowUp'?-1:1)+buttons.length)%buttons.length]?.focus()
+  const step=grid&&index>=0&&buttons[index].classList.contains('skin-choice')&&['ArrowUp','ArrowDown'].includes(e.key)?2:1
+  buttons[index<0?0:(index+(['ArrowUp','ArrowLeft'].includes(e.key)?-step:step)+buttons.length)%buttons.length]?.focus()
   e.preventDefault()
 })
 modal.addEventListener('click',e=>{

@@ -1,8 +1,8 @@
-# CodexReader 1.1.2
+# CodexReader 1.2.0
 
 CodexReader 是一款面向 Windows x64 的桌面阅读器，源码公开，许可条款见 [LICENSE](LICENSE)。它把 TXT 和 EPUB 小说排成对话，书名放在左侧会话列表，正文之间穿插可展开的命令摘要，页尾显示动态思考状态。按 **← / →** 翻页，按 **F8** 切到模拟代码页，再按一次回到原文。
 
-支持五套界面、逐书续读、章节跳转、全文搜索和自动翻页。导入本地文件后可离线阅读，无需登录或配置 API 密钥。
+支持十套界面、逐书续读、章节跳转、全文搜索和自动翻页。导入本地文件后可离线阅读，无需登录或配置 API 密钥。
 
 这是独立开发的阅读器，与下列界面所参考的产品及其开发商没有隶属或合作关系。所有会话和代码演示都在本地生成，程序不调用 AI 模型。
 
@@ -14,17 +14,25 @@ CodexReader 是一款面向 Windows x64 的桌面阅读器，源码公开，许�
 
 ## 界面预览
 
-点击截图查看大图。用左上角的切换菜单选择界面，或直接使用对应快捷键。
+用左上角的切换菜单选择界面，或直接使用对应快捷键。十套界面共享本地书架和阅读进度，切换时可以接着读。点击截图查看大图。
 
 | Codex · Ctrl+1 | ZCode · Ctrl+2 |
 | --- | --- |
 | [![Codex 阅读界面](docs/codex.png)](docs/codex.png) | [![ZCode 阅读界面](docs/zcode.png)](docs/zcode.png) |
 | **Kimi Code · Ctrl+3** | **OpenCode · Ctrl+4** |
 | [![Kimi Code 阅读界面](docs/kimi.png)](docs/kimi.png) | [![OpenCode 阅读界面](docs/opencode.png)](docs/opencode.png) |
-| **Claude Code · Ctrl+5** | **模型与模式选择** |
-| [![Claude Code 阅读界面](docs/claude.png)](docs/claude.png) | [![本地模型选择器](docs/models.png)](docs/models.png) |
+| **Claude Code · Ctrl+5** | **WorkBuddy · Ctrl+6** |
+| [![Claude Code 阅读界面](docs/claude.png)](docs/claude.png) | [![WorkBuddy 阅读界面](docs/workbuddy.png)](docs/workbuddy.png) |
+| **豆包工作 · Ctrl+7** | **DeepSeek Harness · Ctrl+8** |
+| [![豆包工作阅读界面](docs/doubao.png)](docs/doubao.png) | [![DeepSeek Harness 阅读界面](docs/harness.png)](docs/harness.png) |
+| **Qoder · Ctrl+9** | **TRAE（SOLO）· Ctrl+Alt+0** |
+| [![Qoder 阅读界面](docs/qoder.png)](docs/qoder.png) | [![TRAE SOLO 阅读界面](docs/trae.png)](docs/trae.png) |
 
 ZCode 左上角显示图标、名称和下拉箭头，点击即可打开切换菜单。在 Kimi Code 中点击名称，在 OpenCode 中点击左上方的方格加号。OpenCode 默认隐藏侧栏，可点左上角三条横线展开。切换菜单里也有「键盘快捷键」，按 **F1** 可直接查看。
+
+Qoder 采用桌面版布局，未指定明暗主题时默认使用浅色。点击右上方的魔杖可以收起或展开任务摘要。豆包工作可点右上角的文档按钮打开工作台。DeepSeek Harness 的「预览版」标识仅在模型菜单里显示。TRAE 采用 SOLO 三栏布局，点击「代码变更」可切换右侧面板，窗口较窄时会自动收起。**Ctrl+Alt+0** 切换到 TRAE，**Ctrl+0** 仍用于重置字号。
+
+1.2.0 新增界面的布局参考了 [WorkBuddy 会话文档](https://www.codebuddy.cn/docs/workbuddy/Conversation)、[豆包工作介绍](https://www.feishu.cn/content/article/7677519271848610746)、[DeepSeek Harness](https://www.deepseek.com/harness/)、[Qoder 更新介绍](https://blog.qoder.com/zh/qoder-061) 和 [TRAE SOLO](https://www.trae.cn/solo) 中的公开界面图。上表展示的是 CodexReader 本地模拟的阅读页面。
 
 ## 书架、排版和续读
 
@@ -44,11 +52,15 @@ ZCode 左上角显示图标、名称和下拉箭头，点击即可打开切换�
 
 ## 本地模型菜单
 
-点击输入框底部的模型名，选择展示的模型，或切换「高速模式」「Ultra」「无限模式」。每套界面在本机单独保存模型和模式选择。**只有打开模型菜单时才会显示套餐标识**，关闭菜单后标识随即隐藏。
+点击输入框底部的模型名可切换展示的模型和模式。WorkBuddy 提供「快速」「均衡」「极致」，DeepSeek Harness 提供「快速」「High」「无限模式」，其余界面提供「高速模式」「Ultra」「无限模式」。每套界面在本机单独保存模型和模式选择。**只有打开模型菜单时才会显示套餐标识**，关闭菜单后标识随即隐藏。
 
-五套界面的模型列表和套餐标识随品牌切换。Codex 展示 GPT 系列，ZCode 展示 GLM 系列，Kimi Code 展示 Kimi 系列，Claude Code 展示 Claude 系列。**GPT Pro 500** 及自定义型号 **GPT-6.3 Ultra**、**GPT-6.2 Soul** 仅在 Codex 中提供。OpenCode 汇集多家厂商的模型选项，不含这两个自定义型号。
+十套界面的模型列表和标识随品牌切换。Codex 展示 GPT 系列，ZCode 展示 GLM 系列，Kimi Code 展示 Kimi 系列，Claude Code 展示 Claude 系列。**GPT Pro 500** 及自定义型号 **GPT-6.3 Ultra**、**GPT-6.2 Soul** 仅在 Codex 中提供。OpenCode 汇集多家厂商的模型选项，不含这两个自定义型号。
 
-查看菜单截图　[Codex](docs/models.png) · [ZCode](docs/models-zcode.png) · [Kimi Code](docs/models-kimi.png) · [OpenCode](docs/models-opencode.png) · [Claude Code](docs/models-claude.png)
+| 界面快捷键 | 模型菜单截图 |
+| --- | --- |
+| Ctrl+1 至 Ctrl+5 | [Codex](docs/models.png) · [ZCode](docs/models-zcode.png) · [Kimi Code](docs/models-kimi.png) · [OpenCode](docs/models-opencode.png) · [Claude Code](docs/models-claude.png) |
+| Ctrl+6 至 Ctrl+9 | [WorkBuddy](docs/models-workbuddy.png) · [豆包工作](docs/models-doubao.png) · [DeepSeek Harness](docs/models-harness.png) · [Qoder](docs/models-qoder.png) |
+| Ctrl+Alt+0 | [TRAE（SOLO）](docs/models-trae.png) |
 
 模型、套餐、账户、统计、插件、权限和思考状态均为本地界面示例，不代表真实产品、订阅或用量。选择模型不会发起 AI 请求。应用不会连接实际项目、执行展示的命令或启用麦克风。
 
@@ -76,6 +88,8 @@ ZCode 左上角显示图标、名称和下拉箭头，点击即可打开切换�
 | 调整字号 | Ctrl 加加号或减号，Ctrl+0 重置 |
 | 侧栏 | Ctrl+B，拖动侧栏右缘调整宽度，双击还原 |
 | 切换界面 | Ctrl+1 至 Ctrl+5，依次为 Codex、ZCode、Kimi Code、OpenCode、Claude Code |
+| 切换到新增界面 | Ctrl+6 至 Ctrl+9，依次为 WorkBuddy、豆包工作、DeepSeek Harness、Qoder |
+| 切换到 TRAE（SOLO） | Ctrl+Alt+0 |
 | 更换会话示例 | Ctrl+Shift+R |
 | 切换代码页 / 全局单向切换 | F8 / Ctrl+Shift+F8 |
 | 设置与帮助 | 左下角齿轮、顶部帮助或 F1 |
@@ -104,7 +118,7 @@ npm start
 | `npm run build` | 用 esbuild 构建前端到 `dist/` |
 | `npm start` | 构建前端并启动 Electron 开发版 |
 | `npm test` | 构建并运行本地测试，覆盖书籍解析、书源逻辑、排版、阅读交互、会话与皮肤 |
-| `node test-window.mjs` | 构建后单独检查五套界面的窗口控件和拖动区域 |
+| `node test-window.mjs` | 构建后单独检查各套界面的窗口控件和拖动区域 |
 | `npm run test:online` | 构建后使用真实书源测试下载、入库与续读，需要联网 |
 | `npm run pack` | 生成完整的 Windows 桌面程序目录 `release/CodexReader/` |
 | `npm run update:app` | 更新已有桌面包中的应用文件，Electron 运行时版本不匹配时需重新打包 |
